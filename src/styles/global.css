@@ -509,3 +509,17 @@ a:hover .arrow,a:focus-visible .arrow{transform:translateX(4px)}
 /* Writing list: the Recent row, with a description line */
 .recent .desc{grid-column:6 / span 6;grid-row:2;margin-top:6px;font-size:var(--t-small);line-height:1.5;color:var(--ink-3)}
 @media (max-width:720px){ .recent .desc{grid-column:1 / -1;grid-row:3;margin-top:0} }
+
+/* Maka diagram: root box, a trunk, and one branch per part */
+.tree{margin:var(--s4) 0 0}
+.tree-root{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;padding:8px 20px;margin:0}
+.copy .tree ul{display:block;list-style:none;margin:0 0 0 20px;padding:12px 0 0}
+.copy .tree li{position:relative;padding:0 0 12px 24px}
+.copy .tree li::before{content:"";position:absolute;height:auto;width:auto;background:none;left:0;top:-12px;bottom:0;border-left:1px solid var(--rule-2)}
+.copy .tree li:first-child::before{top:-12px}
+.copy .tree li:last-child::before{bottom:auto;height:40px}
+.copy .tree li::after{content:"";position:absolute;left:0;top:28px;width:24px;border-top:1px solid var(--rule-2);height:0}
+.copy .tree a{background:none;display:flex;flex-direction:column;gap:2px;border:1px solid var(--rule-2);padding:12px 16px;color:var(--ink)}
+.copy .tree a:hover{border-color:var(--signal)}
+.copy .tree a span{color:var(--ink-2);font-size:var(--t-small)}
+.copy .tree a .st{font-size:var(--t-meta);margin-top:6px}

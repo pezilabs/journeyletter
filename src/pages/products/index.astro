@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Block from '../../components/Block.astro';
+import MakaDiagram from '../../components/MakaDiagram.astro';
+import { parts } from '../../maka';
 import { contact } from '../../site';
 ---
 <Base
@@ -23,23 +25,14 @@ import { contact } from '../../site';
     <p>
       It's early. Each business gets its own separate setup: its own accounts, data and sign-in.
     </p>
+    <MakaDiagram />
   </Block>
 
-  <Block num="02" label="Inside Maka" title="Ozan, the photo app" id="h-ozan">
-    <p>Send your photos. Pick the ones you like. They show up on your site.</p>
-    <p>
-      Ozan takes the photos a business already has, including uploads from staff and guests, and
-      sorts them. The owners choose from their phones. The chosen ones are checked for privacy
-      before they're published, and photos of children get a check before anything goes public.
-    </p>
-  </Block>
-
-  <Block num="03" label="Inside Maka" title="Oyaka, the monthly email" id="h-oyaka">
-    <p>
-      A short email to the owner once a month: how the website is doing, what people did there,
-      and what needs looking after. I'm building it now.
-    </p>
-  </Block>
+  {parts.map((p, i) => (
+    <Block num={String(i + 2).padStart(2, '0')} label="Inside Maka" title={p.title} id={`h-${p.id}`}>
+      {p.text.map((t) => <p>{t}</p>)}
+    </Block>
+  ))}
 
   <section class="section cta" aria-labelledby="h-cta">
     <div class="wrap">
