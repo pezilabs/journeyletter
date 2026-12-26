@@ -1,0 +1,19 @@
+---
+// Maka and its parts as a small tree, built from src/maka.ts.
+import { parts } from '../maka';
+---
+<figure class="tree">
+  <figcaption class="vh">Maka and the parts inside it</figcaption>
+  <p class="tree-root">Maka</p>
+  <ul>
+    {parts.map((p) => (
+      <li>
+        <a href={`#h-${p.id}`}>
+          <strong>{p.name}</strong>
+          <span>{p.short}</span>
+          <span class={`st mono ${p.status === 'in use' ? 'st-use' : 'st-prz'}`}>{p.status}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</figure>
