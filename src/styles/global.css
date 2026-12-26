@@ -116,7 +116,8 @@ body:has(#gridswitch:checked) .overlay{opacity:1}
 .switch:hover{color:var(--ink)}
 @media (max-width:720px){
   .wordmark{grid-column:1 / span 8}
-  .nav{grid-column:1 / -1;gap:20px}
+  .nav{grid-column:1 / -1;gap:14px}
+  .switch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 
 /* Column ruler: the 12-column grid made visible */

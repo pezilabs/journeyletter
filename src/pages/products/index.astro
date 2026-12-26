@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Block from '../../components/Block.astro';
+import { contact } from '../../site';
+---
+<Base
+  title="Products · Pezi Labs"
+  description="Maka is a Pezi Labs platform for building and running small-business websites, with Ozan, a photo app, and Oyaka, a monthly email, inside it."
+>
+  <PageHead
+    num="Products"
+    label="From Pezi Labs"
+    title="Products"
+    lede="What I'm building for people outside my own house."
+  />
+
+  <Block num="01" label="Maka" title="Websites for small businesses, built and looked after" id="h-maka">
+    <p>
+      Maka is a platform for building and running a small business's website. The owner should
+      be able to keep it current without calling someone.
+    </p>
+    <p>
+      It's early. Each business gets its own separate setup: its own accounts, data and sign-in.
+    </p>
+  </Block>
+
+  <Block num="02" label="Inside Maka" title="Ozan, the photo app" id="h-ozan">
+    <p>Send your photos. Pick the ones you like. They show up on your site.</p>
+    <p>
+      Ozan takes the photos a business already has, including uploads from staff and guests, and
+      sorts them. The owners choose from their phones. The chosen ones are checked for privacy
+      before they're published, and photos of children get a check before anything goes public.
+    </p>
+  </Block>
+
+  <Block num="03" label="Inside Maka" title="Oyaka, the monthly email" id="h-oyaka">
+    <p>
+      A short email to the owner once a month: how the website is doing, what people did there,
+      and what needs looking after. I'm building it now.
+    </p>
+  </Block>
+
+  <section class="section cta" aria-labelledby="h-cta">
+    <div class="wrap">
+      <div class="grid">
+        <div class="c-label label mono"><b>→</b><span>Contact</span></div>
+        <h2 id="h-cta" class="h2">Run a small business? I'd like to hear about it.</h2>
+        <div class="cta-row">
+          <a class="btn" href={`mailto:${contact.email}?subject=Maka`}>Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-quiet" href={contact.calendly}>Book a call <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
